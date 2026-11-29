@@ -42,6 +42,15 @@ public class Player : MonoBehaviour
         //      and horizontal input.
         float vertical = Input.GetAxis("Vertical");
         float horizontal = Input.GetAxis("Horizontal");
+
+        if (vertical != 0 || horizontal != 0)
+        {
+            _animator.SetBool("walking", true);
+        }
+        else
+        {
+            _animator.SetBool("walking", false);
+        }
         
         transform.Translate(
             ((Vector3.forward * vertical) + (Vector3.right * horizontal))
@@ -53,6 +62,7 @@ public class Player : MonoBehaviour
         {
             _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
             _isGrounded = false;
+            _animator.SetTrigger("jumping");
         }
 
         // This rotates the ball as you move.

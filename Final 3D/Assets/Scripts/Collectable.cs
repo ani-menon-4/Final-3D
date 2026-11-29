@@ -45,9 +45,8 @@ public class Collectable : MonoBehaviour
         Therefore, the following conditional will check the Collectable for a NavMeshObstacle, and if so, will then disable the NavMeshObstacle Component. Additionally, if the carve has not already been disabled, the carve will automatically be disabled in the conditional body before the Component is disabled.
         */
         NavMeshObstacle navObstacle = gameObject.GetComponent<NavMeshObstacle>();
-        if (navObstacle != null)
+        if (navObstacle != null && navObstacle.carving == false)
         {
-            navObstacle.carving = false;
             navObstacle.enabled = false;
         }
 
@@ -92,7 +91,7 @@ public class Collectable : MonoBehaviour
 
         // Add a force to the rigidbody to make it fly upwards.
         _rigidbody.AddForce(
-            new Vector3(Random.Range(-2.0f, 2.0f), Random.Range(5.0f, 10.0f), Random.Range(-2.0f, 2.0f)), 
+            new Vector3(Random.Range(-2.0f, 2.0f), Random.Range(20.0f, 50.0f), Random.Range(-2.0f, 2.0f)), 
             ForceMode.Impulse
         );
 

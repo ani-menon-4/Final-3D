@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -41,7 +42,8 @@ public class Katamari : MonoBehaviour
                 // Grow the SPHERE OBJECT, which should be a CHILD of the Katamari object,
                 //      by _radiusGrowAmount.
                 // AFTER growing the sphere, call SetSpherePosition() to update the sphere's position.
-                _sphereTransform.localScale += (Vector3.one * _radiusGrowAmount);
+                _sphereTransform.localScale += Vector3.one * _radiusGrowAmount;
+                Debug.Log(_sphereTransform.localScale);
                 SetSpherePosition();
 
                 // Add the new Collectable to our list of hit objects.
@@ -64,20 +66,22 @@ public class Katamari : MonoBehaviour
             {
                 // SHRINK the katamari SPHERE by _radiusGrowAmount.
                 // AFTER changing its size, call SetSpherePosition() to fix its position.
-                _sphereTransform.localScale -= (Vector3.one * _radiusGrowAmount);
+                _sphereTransform.localScale -= Vector3.one * _radiusGrowAmount;
+                Debug.Log(_sphereTransform.localScale);
                 SetSpherePosition();
 
                 // Grab a RANDOM member of our katamari collection.
                 // Generate a position to drop it at- preferably by launching it far above the katamari sphere.
                 // Then, DROP that Collectable.
-                int kCollectionInd = Random.Range(0, _katamariCollection.Count - 1);
-                _katamariCollection[kCollectionInd].Drop(
+
+                int ejectionInd = UnityEngine.Random.Range(0, _katamariCollection.Count - 1);
+                _katamariCollection[ejectionInd].Drop(
                     transform,
                     transform.position + new Vector3(0, _sphereTransform.localScale.y + 1.0f, 0)
                 );
 
                 // Finally, remove the entry from the _katamariCollection.
-                _katamariCollection.RemoveAt(kCollectionInd);
+                _katamariCollection.RemoveAt(ejectionInd);
                 _unequipAudioSource.Play();
             }
         }
@@ -92,7 +96,6 @@ public class Katamari : MonoBehaviour
     // {
     //     // Modify this if statement to ALSO check if we have any entries in our
     //     //  katamari collection.
-        
     //     if(collision.gameObject.tag.Equals("Obstacle") && _katamariCollection.Count != 0)
     //     {
     //         // SHRINK the katamari SPHERE by _radiusGrowAmount.

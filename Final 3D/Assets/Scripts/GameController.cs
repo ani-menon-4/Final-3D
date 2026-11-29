@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using Unity.Burst.Intrinsics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,6 +23,10 @@ public class GameController : MonoBehaviour
     [SerializeField] private TMP_Text _textFinalRare;
     [SerializeField] private TMP_Text _textTotal;
     [SerializeField] private TMP_Text _textRestart;
+    [SerializeField] private TMP_Text _textTimer;
+    [SerializeField] private TMP_Text _textCommonScore;
+    [SerializeField] private TMP_Text _textUncommonScore;
+    [SerializeField] private TMP_Text _textRareScore;
 
     private int _commonPoints;
     private int _uncommonPoints;
@@ -46,6 +51,7 @@ public class GameController : MonoBehaviour
             _timeRemaining -= Time.deltaTime;
             
             // Update the game timer text.
+            _textTimer.text = "" + (int)_timeRemaining;
 
             if (_timeRemaining <= 0)
             {
@@ -65,6 +71,7 @@ public class GameController : MonoBehaviour
         _timeRemaining = _maxTimeSeconds;
         
         // Update the game timer text.
+        _textTimer.text = "" + (int)_timeRemaining;
     }
 
     // ------------------------------------------------------------------------
@@ -84,7 +91,7 @@ public class GameController : MonoBehaviour
         _textFinalCommon.text = _commonPoints + " common";
         _textFinalUncommon.text = _uncommonPoints + " uncommon";
         _textFinalRare.text = _rarePoints + " rare";
-        _textTotal.text = "Final Score: " + _commonPoints + _uncommonPoints + _rarePoints;
+        _textTotal.text = "Final Score: " + (_commonPoints + _uncommonPoints + _rarePoints);
     }
 
     // ------------------------------------------------------------------------
@@ -143,5 +150,8 @@ public class GameController : MonoBehaviour
     private void UpdatePointsText()
     {
         // Update your points text.
+        _textCommonScore.text = "Common: " + _commonPoints;
+        _textUncommonScore.text = "Uncommon: " + _uncommonPoints;
+        _textRareScore.text = "Rare: " + _rarePoints;
     }
 }
