@@ -9,7 +9,18 @@ TODO.
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
-TODO.
+
+(The following was the report that I made to Brennan Roylo on Novmeber 28th.)
+
+Hi, I think that your game looks pretty neat! The environment looks very nice, the katamari definitely seems to be working as intended in regards to collection/ejection, the player movement follows specifications, and NPCs path correctly around the terrain/buildings in response to you getting close to them!
+
+Here's the list of prospective bugs that I found when playing through:
+- There are certain locations along the terrain where it is really easy to clip through the terrain and fall below the level, just by walking against it. I think this issue is slightly more prevalent along terrain that is both raised and posessing a flat, angled surface, as opposed to raised terrain that resembles a vertice/any surface significantly more complex than a angled, flat plane. I don't think jumping is potentially increasing the likelihood of this issue occuring, as I mainly found that this issue will eventually occur if you just walk forward and to the side along any given piece of the raised terrain.
+- When NPCs are ejected from the Katamari, they enter an odd state where they do not resume their regular orientation of standing on the ground, but instead roll around like a dislodged physics object. Additionally, after they are removed from the Katamari, they will still retain their behavior of running away from the player in a bit of an odd manner - if the player gets somewhat close, the NPC will sort of quickly path away while still rolling, but after a very short distance resume their physics simulation behavior of rolling around. I think this would probably be solved by implementing the feature in Milestone 2 where the NPC GameObjects get destroyed if they collide with anything after being ejected from the Katamari, but regardless, this means that they will still behave in the aforementioned manner in the short period after getting ejected from the Katamari and before getting destroyed by colliding with something.
+
+(I then replied to my report a little later with the following, because I had noticed another bug.)
+
+Pardon, just another potential bug I noticed that I'd like to tack onto here: as the timer updates per frame, it seems to occasionally clip outside of the screen before returning to being positioned a line below the "Timer: " text, causing the text to sort of flash a little. I think this is because the current way the timer text is handling overflow text is by allowing the text to create a new line and put the overflowing text there, but in the occasional frame where the float value containing the remaining time does not overflow the text box, it appears regularly positioned on the same line as the "Timer: " text, which causes it to currently display off-screen. I think you could probably solve this by either repositioning the text box and extending its boundaries to fit within the screen so that the timer text never encounters an overflow case due to sufficient boundaries, or by rounding the time remaining value to the nearest integer value per frame so that the text is assured to never be long enough to cause an overflow.
 
 #### Report 2
 TODO.
