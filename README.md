@@ -1,4 +1,8 @@
 # GDIM 31 Final: 3D
+## IMPORTANT: Information About Changes Made Deviating From Rubric
+### Katamari Collection/Ejection Logic Change
+The code within Katamari.cs and Collectable.cs slightly deviate from the rubric's specifications to allow the Katamari to treat any object with a Collectable Component larger than it as an Obstacle, and any object with a Collectable Component smaller than it as a Collectable. This means that objects that would not typically act as an Obstacle (ex: a table) might cause the Katamari to eject items if collided with if the Katamari is smaller than it, and objects that would not typically act as Collectables (ex: a building) might be collected into the Katamari if the Katamari is larger than it. The specific locations and details of these changes should be specified within comments in both Katamari.cs and Collectable.cs right before the added change.
+
 ## Devlogs
 ### Milestone 1
 I received a playtest report that noted that my player character was able to double-jump, despite me adding code to prevent such a thing from occuring in Player.cs. When I opened my project to verify if this was the case, it was indeed true: if the player pressed the space bar while in the air, they were able to jump one more time before being unable to, despite there being code checking if the _isGrounded variable is false when the player presses the space bar and (presumably) preventing them from jumping if that is the case.

@@ -28,7 +28,7 @@ public class Katamari : MonoBehaviour
     // ------------------------------------------------------------------------
     /*
     POTENTIAL CHANGE ADDED THAT MIGHT DEVIATE FROM RUBRIC:
-    I would like to try and implement the ability for the katamari to pick up anything so long as it is bigger than it. Therefore, I have added the logic handling obstacles into this method at lines 63-82 in order to take advantage of this method's access to comparing sizes between Collectables and the Katamari. I don't think this drastically changes any logic of the game since the collision parameter in OnCollisionEnter wasn't doing anything too crucial besides serving as a way to reference the tag of the GameObject (at least to my understanding).
+    I would like to try and implement the ability for the katamari to pick up anything so long as it is bigger than it. Therefore, I have added the logic handling obstacles into this method at lines 65-86 in order to take advantage of this method's access to comparing sizes between Collectables and the Katamari. I don't think this drastically changes any logic of the game since the collision parameter in OnCollisionEnter wasn't doing anything too crucial besides serving as a way to reference the tag of the GameObject (at least to my understanding).
     */
     private void OnTriggerEnter(Collider otherCollider)
     {
@@ -90,7 +90,7 @@ public class Katamari : MonoBehaviour
     // ------------------------------------------------------------------------
     /*
     POTENTIAL CHANGE ADDED THAT MIGHT DEVIATE FROM RUBRIC:
-    I would like to try and implement the ability for the katamari to pick up anything so long as it is bigger than it. Therefore, this method has been commented out and code moved to OnTriggerEnter at lines 63 - 82.
+    I would like to try and implement the ability for the katamari to pick up anything so long as it is bigger than it. Therefore, this method has been commented out and code moved to OnTriggerEnter at lines 65-86.
     */
     // private void OnCollisionEnter (Collision collision)
     // {
