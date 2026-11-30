@@ -23,7 +23,17 @@ Here's the list of prospective bugs that I found when playing through:
 Pardon, just another potential bug I noticed that I'd like to tack onto here: as the timer updates per frame, it seems to occasionally clip outside of the screen before returning to being positioned a line below the "Timer: " text, causing the text to sort of flash a little. I think this is because the current way the timer text is handling overflow text is by allowing the text to create a new line and put the overflowing text there, but in the occasional frame where the float value containing the remaining time does not overflow the text box, it appears regularly positioned on the same line as the "Timer: " text, which causes it to currently display off-screen. I think you could probably solve this by either repositioning the text box and extending its boundaries to fit within the screen so that the timer text never encounters an overflow case due to sufficient boundaries, or by rounding the time remaining value to the nearest integer value per frame so that the text is assured to never be long enough to cause an overflow.
 
 #### Report 2
-TODO.
+
+(The following was the report that I made to jameson on November 29th.)
+
+Hi, I playtested your Milestone 1 build! I think that it's going pretty well in terms of timer functionality, player movement, and Katamari collection/ejection functionality, though I think it needs a little polish in terms of a few bugs that I noticed when playing.
+
+Namely, the prospective bugs that I found are as follows:
+- When jumping, the player appears to perform the jumping animation multiple times. This may be tied to the fact that the player performs the jumping animation whenever they are airborne. I think this could also be potentially caused by the animation parameter responsible for tracking whether the player is jumping being something other than a trigger, which would allow the animation to be called once per activation of the parameter.
+- If the player is standing on uneven parts of the terrain when the timer completes, they will rotate in an unusual manner and fall against the ground. I think this might be caused by the player's RigidBody Component not having sufficient rotation constraints.
+- If an NPC is ejected from the Katamari, they will not destroy upon impact with another collider. This can be solved by applying the changes for Milestone 2, but an unusual behavior that I noticed is that they are unable to be picked up after they eject, even if they are colliding with the Katamari.
+- Certain small objects will sometimes clip through the terrain after being ejected. Perhaps due to a missed re-enabling of the ejected Collectable's colliders?
+- The Katamari sometimes disappears after colliding with an Obstacle once or twice, even if it collected more than one or two objects. Maybe this is due to some inconsistency in changing the scale of the Katamari's sphere, particularly when reducing?
 
 ### Milestone 2
 #### Report 1
