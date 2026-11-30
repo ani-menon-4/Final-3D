@@ -60,9 +60,11 @@ public class Player : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.Space) && _isGrounded)
         {
-            _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
+            //Debug.Log("INPUT _isGrounded = " + _isGrounded);
             _isGrounded = false;
+            _playerRigidbody.AddForce(Vector3.up * _jump, ForceMode.Impulse);
             _animator.SetTrigger("jumping");
+            //Debug.Log("INPUT 2 _isGrounded = " + _isGrounded);
         }
 
         // This rotates the ball as you move.
@@ -77,11 +79,13 @@ public class Player : MonoBehaviour
     // ------------------------------------------------------------------------
     // Utilize a COLLISION method to prevent the player from double jumping.
     // The player should only be able to jump after making contact with the ground.
-    private void OnCollisionStay(Collision collision)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Ground")
+        if (collision.gameObject.tag.Equals("Ground"))
         {
+            //Debug.Log("COLL W " + collision.gameObject);
             _isGrounded = true;
+            //Debug.Log("COLL _isGrounded = " + _isGrounded);
         }
     }
 }
