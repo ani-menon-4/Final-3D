@@ -1,7 +1,11 @@
 # GDIM 31 Final: 3D
 ## Devlogs
 ### Milestone 1
-TODO.
+I received a playtest report that noted that my player character was able to double-jump, despite me adding code to prevent such a thing from occuring in Player.cs. When I opened my project to verify if this was the case, it was indeed true: if the player pressed the space bar while in the air, they were able to jump one more time before being unable to, despite there being code checking if the _isGrounded variable is false when the player presses the space bar and (presumably) preventing them from jumping if that is the case.
+
+Eventually, after using some Debug.Log statements to track how _isGrounded was being updated in the method OnCollisionStay() (which I was using to re-enable _isGrounded if the player makes contact with a GameObject with the "Ground" tag) and the Space input conditional, I reasoned that the issue was because the OnCollisionStay() method was calling every frame it had contact with another collider. The reason I knew this, besides the information being present in the method's description, was that the Debug.Log statement tracking _isGrounded's value in OnCollisionStay() was being repeatedly called, even when I had received a message from the Space input conditional's Debug.Log notifying that the player had just pressed space and that _isGrounded was just set to false. From that information, it would stand to reason that, for some reason, the player was still colliding with the Terrain when airborne, despite not necessarily being in contact with the Terrain collider.
+
+Therefore, to resolve this issue, I changed the OnCollisionStay() method to the OnCollisionEnter() method, which is called once, during the first frame a collision is made. Therefore, the method would only call upon the player's initial contact with the ground, which avoids the issue of it continuously re-enabling _isGrounded even when the player is jumping. Some quick testing confirmed that the change of method resolved the issue entirely - the player will no longer double jump, even if the space bar is spammed in midair.
 
 ### Milestone 2
 TODO.
