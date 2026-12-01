@@ -2505,7 +2505,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTimer
   _player: {fileID: 7777780150010006646}
-  _maxTimeSeconds: 120
+  _maxTimeSeconds: 70
   _startGameUI: {fileID: 14032020}
   _gameOverUI: {fileID: 291995881}
   _textStart: {fileID: 438660792}
