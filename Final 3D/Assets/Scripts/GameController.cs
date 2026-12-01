@@ -91,7 +91,7 @@ public class GameController : MonoBehaviour
         _textFinalCommon.text = _commonPoints + " common";
         _textFinalUncommon.text = _uncommonPoints + " uncommon";
         _textFinalRare.text = _rarePoints + " rare";
-        _textTotal.text = "Final Score: " + (_commonPoints + _uncommonPoints + _rarePoints);
+        _textTotal.text = "Final Score: " + (_commonPoints + (_uncommonPoints * 2) + (_rarePoints * 3));
     }
 
     // ------------------------------------------------------------------------

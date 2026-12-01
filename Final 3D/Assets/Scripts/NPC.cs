@@ -66,7 +66,8 @@ public class NPC : MonoBehaviour
     {
         if (_wasCaptured && transform.parent == null)
         {
-            // _explosionVFX.SetActive(true);
+            //Debug.Log("i crush teh alien.....");
+            Instantiate(_explosionVFX, transform.position, new Quaternion());
             Destroy(gameObject);
         }
     }

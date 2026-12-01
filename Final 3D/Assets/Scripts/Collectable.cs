@@ -32,7 +32,7 @@ public class Collectable : MonoBehaviour
         // Set the new parent and position of the Collectable.
         // Disable all of this object's colliders.
         transform.parent = katamariTrans;
-        transform.position = katamariTrans.position;
+        transform.position = Vector3.zero;
         foreach (Collider collider in _colliders)
         {
             collider.enabled = false;
@@ -91,7 +91,7 @@ public class Collectable : MonoBehaviour
 
         // Add a force to the rigidbody to make it fly upwards.
         _rigidbody.AddForce(
-            new Vector3(Random.Range(-2.0f, 2.0f), Random.Range(20.0f, 50.0f), Random.Range(-2.0f, 2.0f)), 
+            new Vector3(Random.Range(-2.0f, 2.0f), Random.Range(10.0f, 15.0f), Random.Range(-2.0f, 2.0f)), 
             ForceMode.Impulse
         );
 

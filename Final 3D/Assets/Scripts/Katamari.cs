@@ -77,7 +77,7 @@ public class Katamari : MonoBehaviour
                 int ejectionInd = UnityEngine.Random.Range(0, _katamariCollection.Count - 1);
                 _katamariCollection[ejectionInd].Drop(
                     transform,
-                    transform.position + new Vector3(0, _sphereTransform.localScale.y + 1.0f, 0)
+                    transform.position + new Vector3(0, _sphereTransform.localScale.y + 5.0f, 0)
                 );
 
                 // Finally, remove the entry from the _katamariCollection.

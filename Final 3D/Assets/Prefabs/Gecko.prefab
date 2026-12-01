@@ -163,7 +163,7 @@ MonoBehaviour:
   _runDistance: 20
   _animator: {fileID: 6915523022203900631}
   _navAgent: {fileID: 8273225062263208430}
-  _explosionVFX: {fileID: 7516083773264409914, guid: c107feef35ba54f7699bc116cc32f00e, type: 3}
+  _explosionVFX: {fileID: 613810146119349216, guid: b386bc9e96d016f4e80b3186d7752ce6, type: 3}
 --- !u!136 &3990750394803482780
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -491,6 +491,7 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   serializedVersion: 2
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
