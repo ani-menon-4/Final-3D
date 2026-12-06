@@ -12,7 +12,9 @@ Eventually, after using some Debug.Log statements to track how _isGrounded was b
 Therefore, to resolve this issue, I changed the OnCollisionStay() method to the OnCollisionEnter() method, which is called once, during the first frame a collision is made. Therefore, the method would only call upon the player's initial contact with the ground, which avoids the issue of it continuously re-enabling _isGrounded even when the player is jumping. Some quick testing confirmed that the change of method resolved the issue entirely - the player will no longer double jump, even if the space bar is spammed in midair.
 
 ### Milestone 2
-TODO.
+A technical problem that I encountered when building my Milestone 2 submission was that, despite the NPC prefab being revised to have a Particle System GameObject as a child, I could not get the explosion VFX to play when the NPC was being destroyed. Placing a Debug.Log() statement in the OnCollisionEnter() method in NPC.cs, the method responsible for managing the NPC's self-destruct behavior after colliding with something after being ejected by the Katamari, revealed that the conditional responsible for checking if the NPC has been in the Katamari before and wasn't currently a child of it was indeed working, but the VFX was not playing, despite it being called to play within that very conditional. Eventually, I determined that the main issue was that the NPC object was being deleted almost immediately after the call to the VFX is made - as such, the VFX would be deleted along with the NPC object it had been parented to virtually the next instant after it was activated.
+
+To resolve this, a new prefab containing the Particle System GameObject containing the explosion VFX was made, and the conditional within OnCollisionEnter() instantiates a new Particle System GameObject to play the Explosion VFX immediately when it enters the scene. This method allows for the VFX to play without having to make any awkward work-arounds with regards to the NPC GameObject being deleted, as it is an independent GameObject in the Scene.
 
 ## Playtesting Reports
 ### Milestone 1
@@ -45,10 +47,29 @@ Namely, the prospective bugs that I found are as follows:
 
 ### Milestone 2
 #### Report 1
-TODO.
+
+(The following was the report that I made to Nya Chambers on December 5th.)
+
+Hi, I playtested your build! I think the environment you made looks very nice, the Player's jump works perfectly, and the Katamari collection/ejection works pretty well and has the Katamari scale appropriately, but I do think I found a few significant bugs:
+- Though the Katamari is able to collect/eject correctly, ejecting objects has a high tendency to place the Katamari in a very buggy state, where it begins to float, move around erratically, clip into Terrain with ease, and cause the Player's movement to become very buggy at times (they will sometimes move on top of the Katamari and become incredibly fast, they will jump much higher/lower randomly, the Player will slide in a particular direction if the Katamari clips into Terrain and no directional keys are being pressed, etc). Additionally, the Katamari is always able to fall off the map if you place it off the edge of the Terrain. I think all of these issues would be resolved by checking all of the "Freeze Position" constraints in the Katamari's RigidBody Component, which will prevent the Katamari from deviating from its position unless moved by the Player.
+- The Player's movement script seems unable to handle multiple inputs at a time - for instance, the Player is unable to move in a diagonal manner when pressing W and A at the same time. Additionally, the Player cannot move around with the arrow keys at all. I think the issue with handling multiple directional inputs can be resolved by having the way you modulate the position of the Player add the horizontal and vertical inputs at the same time, and multiply that result by Time.deltaTime and the movement speed variable, and the second issue could be resolved by using the result stored in the vertical and horizontal variables in the Player's Update() method for your movement calculations.
+- Many props are not textured. I think this is due to using the model of the prop rather than the prefab, which has the texture applied.
+- Some props that would ostensibly be Collectables do not have collision nor react to the Katamari colliding with them (ex: trees, wheelbarrows). This could be an intentional choice to make them not Collectables, but if they are intended to be Collectables, this could be resolved by giving them a Collectable Component, Collider Components, and a RigidBody Component. Alternatively, you could use that prop's prefab instead, which should have all of these Components already applied.
+- The Timer does not appear to be functional, or is otherwise set to a very high number.
+- The Player's jumping animation does not play if they are currently walking (instead using the walking animation), but functions as intended if the player does not press any movement key throughout the time the Player is airborne.
+- No SFX, music, or VFX are present in the scene.
+- No NPCs are present in the scene.
 
 #### Report 2
-TODO.
+
+(The following was the report that I made to Yahir Perez on December 5th.)
+
+Hello, I playtested your build! I think everything seems to be working for the most part except for these few elements:
+- NPCs do not delete when colliding with something after being ejected from the Katamari.
+- The background music appears to consistently cut out shortly after starting, and does not reactivate until you restart the game.
+- The explosion SFX does not play when the NPC collides with something after being ejected from the Katamari.
+
+Also, I think the way you add the explosion VFX is by creating a Particle System GameObject and applying the "Mat_ExplosionParticles" material to the GameObject by clicking and dragging it from the Project window to the Inspector (when selecting the Particle System GameObject.) Anything past that point is dependent on how you choose to have the particle effect render/play, which should be manipulated from the Particle System menu.
 
 ## Open-Source Assets
 - [Ground textures and skybox](https://assetstore.unity.com/packages/3d/environments/landscapes/mountain-stylized-fantasy-environment-307488)
